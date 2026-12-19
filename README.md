@@ -1,96 +1,231 @@
 # GridLockr
 
-*Don't just find parking. Distribute it intelligently.*
+### Don't just find parking. Distribute it intelligently.
 
-A congestion-aware parking recommender for Nagpur (pilot area: Sitabuldi). Drivers pick a destination and get one best parking recommendation (`/driver`); judges get a detailed map dashboard (`/dashboard`). GridLockr filters out prohibited/unverified zones, ranks the rest with a transparent rule-based score, explains each ranking, and uses a **pending-arrivals ledger** so drivers already on their way lower a zone's estimated availability for the next driver.
+**GridLockr** is an intelligent parking discovery and recommendation platform designed to help drivers find suitable parking alternatives in overlooked side lanes and off-street spaces around congested urban areas.
 
-## IMPORTANT: data status
-- `server/src/data/zones.json` is a **DEMO SEED**: 8 illustrative zones near Sitabuldi. Coordinates are approximate placeholders, **not surveyed parking sites**. Legality ("verified_allowed" etc.), capacity and occupancy are **assumed/simulated** and labelled so in the UI.
-- **There is no live occupancy data.** Availability = a simulated hour-of-day baseline minus pending soft claims.
-- OSM ingestion (`npm run osm:ingest`) produces a **separate** file of mapped candidates, all `legality: unverified`. Nothing loads it into the app yet.
-- A "claim" (created when the driver presses Navigate) is a **simulated soft claim**, never a reservation.
-- Not included (by design): ML, LLMs/Gemini, JEV, auth, payments, sensors.
+By combining location-based search, parking-zone evaluation, recommendation ranking and simulated demand tracking, GridLockr demonstrates how underutilised parking spaces can be made more discoverable and parking demand better distributed.
 
-## Prerequisites (Windows)
-1. **Node.js 20 LTS or newer** (built and tested here on Node 22) - https://nodejs.org. Includes npm.
-2. **VS Code** (optional but recommended). 
-3. Check in a terminal: `node -v` and `npm -v`.
+---
 
-## Install and run
-Two terminals are needed because backend and frontend are two separate programs that each keep running.
+## The Problem
 
-Terminal 1 (backend, VS Code: Terminal > New Terminal):
+Busy commercial areas often experience congestion caused by vehicles searching for parking or occupying roadside space along already crowded roads. Meanwhile, potentially usable parking spaces in nearby side lanes and off-street locations may remain overlooked because drivers lack information about them.
+
+GridLockr addresses this gap by helping drivers discover and compare suitable parking alternatives near their destinations.
+
+## What GridLockr Does
+
+GridLockr provides two connected interfaces:
+
+### 1. Driver View (`/driver`)
+
+A mobile-friendly interface designed for drivers.
+
+- Search destinations using OpenStreetMap-based geocoding.
+- Select a vehicle type: car or two-wheeler.
+- Discover nearby parking recommendations.
+- View parking locations on an interactive map.
+- Compare driving distance, estimated walking distance and availability.
+- Navigate to a recommended parking location through Google Maps.
+- Register simulated soft claims when heading towards a parking zone.
+
+### 2. Dashboard (`/dashboard`)
+
+A detailed interface for exploring the recommendation system and monitoring parking demand.
+
+- Interactive map displaying parking zones and their status.
+- Destination selection and vehicle-based recommendations.
+- Configurable arrival time and walking radius.
+- Ranked parking recommendations with explainable scoring factors.
+- Individual parking-zone details, restrictions and estimated availability.
+- Soft-claim monitoring and demand distribution.
+- Backend and system status information.
+
+---
+
+## How It Works
+
+1. **Destination selection:** The driver searches for a destination or selects a demo location.
+2. **Parking discovery:** GridLockr identifies parking zones within the selected search radius.
+3. **Eligibility filtering:** Zones are evaluated against parking restrictions and vehicle compatibility.
+4. **Recommendation ranking:** Eligible zones are ranked using a transparent rule-based scoring system considering proximity, walking distance and estimated availability.
+5. **Demand adjustment:** When a driver proceeds towards a recommended zone, a simulated soft claim is registered in the backend. Pending claims influence subsequent availability estimates.
+6. **Navigation:** The driver can proceed to the selected parking location using Google Maps.
+
+The recommendation engine also explains ranking factors, allowing users to understand why a parking zone is recommended or excluded.
+
+---
+
+## Technology Stack
+
+| Component | Technologies |
+|---|---|
+| Frontend | React, Vite, JavaScript |
+| Backend | Node.js, Express.js |
+| Mapping | Leaflet, React Leaflet |
+| Map and location data | OpenStreetMap |
+| Geocoding | OpenStreetMap Nominatim |
+| Route estimation | OSRM |
+| Data storage | Structured JSON datasets |
+| Testing | Vitest, jsdom, Node.js test framework |
+| Version control | Git, GitHub |
+
+### Architecture
+
+The frontend communicates with the Express backend through REST APIs.
+
+The backend handles parking-zone retrieval, recommendation generation, geocoding, route estimation and soft-claim management.
+
+Parking-zone information is maintained in structured JSON datasets, while the recommendation engine processes the data to generate ranked parking suggestions.
+
+---
+
+## Data and Prototype Status
+
+GridLockr currently operates as a functional prototype using illustrative parking-zone data and simulated availability.
+
+- The dataset contains 18 illustrative parking zones across the Sitabuldi, Dharampeth and Sadar pilot areas.
+- Parking coordinates, legality, capacities and occupancy assumptions are not a verified inventory of actual parking sites.
+- Availability estimates are simulated using an hour-of-day baseline adjusted by pending soft claims.
+- Soft claims represent simulated driver-intent signals, not actual reservations.
+- OpenStreetMap ingestion is available as a separate pipeline for identifying potential mapped parking candidates. These candidates remain unverified and are not automatically incorporated into the active application dataset.
+
+**GridLockr does not currently provide live parking occupancy or verified real-world parking availability.**
+
+---
+
+## Running Locally
+
+### Prerequisites
+
+- Node.js 20 or newer
+- npm
+- Git
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/2501-bd/GridLockr.git
+cd GridLockr
 ```
+
+### 2. Start the backend
+
+```bash
 cd server
 npm install
 npm run dev
 ```
-Expect: `GridLockr API running on http://localhost:5000`
 
-Terminal 2 (frontend, use the "+" button for a second terminal):
-```
+The backend runs at:
+
+`http://localhost:5000`
+
+### 3. Start the frontend
+
+Open a second terminal:
+
+```bash
 cd client
 npm install
 npm run dev
 ```
-Expect: `Local: http://localhost:5173/`
 
-Open **http://localhost:5173/driver** (or `/dashboard`). No environment variables are required (backend port can be changed with `PORT`).
+The frontend runs at:
 
-### Check the frontend can reach the backend
-Open http://localhost:5173/api/health - it should show `{"status":"ok","service":"gridlockr-api"}`. (This goes through the Vite proxy, the same path the app uses.) Then open `/dashboard` and click the map: ranked suggestions should appear on the left.
+`http://localhost:5173`
 
-### Stop / restart
-Ctrl+C in each terminal. Restart with `npm run dev`. Restarting the backend clears all ledger claims (in-memory).
+Open the application:
 
-Optional production-style check of the client: `cd client && npm run build && npm run preview` (serves `/driver` and `/dashboard` on 4173 with the same API proxy).
+- Driver View: `http://localhost:5173/driver`
+- Dashboard: `http://localhost:5173/dashboard`
 
-## Using the app
-Two routes share one backend:
+### 4. Verify the backend
 
-**`/driver`** (mobile-first, default for `/`)
-1. Search a place (OpenStreetMap Nominatim) or tap "Use demo destination". Optionally pick Car / Two-wheeler.
-2. The browser asks for your location **after** you choose a destination. Denied/unavailable -> you still get a recommendation (based on the destination), just without driving time.
-3. You see **one** best zone: name, drive time + road distance (OSRM, no live traffic), walking distance (labelled an estimate), estimated free spaces (labelled simulated), data reliability and age. Other options are collapsed; choosing one is always your explicit tap.
-4. **Navigate to parking** first logs a *soft claim* with the backend (expiry = your drive time x 1.25 + 5 min, or 10 min if unknown). Only if that succeeds does Google Maps open, pointed at the **parking zone's coordinates**. If the claim fails, nothing opens and an error is shown.
-5. When you return to the tab (once per Navigate) the app rechecks. If a different zone now ranks first it is *offered*, never swapped in silently.
+Open:
 
-**`/dashboard`** (judge view): click the map or "Use pilot-area centre"; vehicle, arrival hour and radius are manual here. Shows legality-coloured zones and a legend with real counts, primary vs alternative recommendations, the engine's score with factor x weight breakdown, estimated availability and pending arrivals, data source / reliability / freshness, expandable "why this rank", demand distribution (share of active soft claims per zone) and system status (dataset status, last routing outcome, claim counts). "Simulate driver claim" is for judging; it uses its own client id.
+`http://localhost:5173/api/health`
 
-## Environment variables (all optional)
+Expected response:
+
+```json
+{
+  "status": "ok",
+  "service": "gridlockr-api"
+}
+```
+
+---
+
+## Environment Variables
+
+The following backend environment variables are optional:
+
 | Variable | Purpose |
 |---|---|
-| `PORT` | backend port (default 5000) |
-| `OSRM_BASE_URL` | routing server (default `https://router.project-osrm.org`, the **public demo server**: no SLA, no traffic, rate-limited, demo use only; self-host for anything real) |
-| `GEOCODE_CONTACT` | your email, put in the Nominatim User-Agent as their usage policy asks |
+| `PORT` | Backend port (default: 5000) |
+| `OSRM_BASE_URL` | Routing service endpoint |
+| `GEOCODE_CONTACT` | Contact email for Nominatim requests |
 
-## Testing on a phone
-Browsers only allow geolocation on HTTPS or `localhost`. Opening `http://<laptop-ip>:5173` on a phone will **not** get location. Use an HTTPS tunnel to the Vite port (e.g. `cloudflared tunnel --url http://localhost:5173` or `ngrok http 5173`); you may need to add the tunnel hostname to `server.allowedHosts` in `client/vite.config.js`. The tunnel was **not** tried in development.
+The default OSRM endpoint uses the public demonstration server, which has no availability guarantee or live traffic information.
 
-## Tests
-```
-cd server && npm test      # 42 tests: API, filters, ledger, OSM transform, routing/geocode/driver plan/claims (mocked network)
-cd client && npm test      # 66 tests (Vitest + jsdom): router, client id, geolocation, /driver, /dashboard, integration with the real backend process
-```
-**Not covered by any automated test:** real-browser layout/mobile responsiveness, the Leaflet map, real OSRM/Nominatim responses, Google Maps handoff on a real device. See `TROUBLESHOOTING.md` for the manual checklist and `MILESTONE1_REPORT.md` for results.
+---
 
-## OSM ingestion
-```
+## Testing
+
+Run backend tests:
+
+```bash
 cd server
-npm run osm:ingest -- --input tests/fixtures/overpass-sample.json --output src/data/osm/test-output.json   # offline
-npm run osm:ingest -- --bbox 21.136,79.078,21.156,79.098 --save-raw                                           # live, run once
+npm install
+npm test
 ```
-For live runs set a contact in PowerShell first: `$env:OVERPASS_CONTACT="you@example.com"` (cmd: `set OVERPASS_CONTACT=you@example.com`). The live path has **not** been tested (it needs internet access to overpass-api.de). OSM data is © OpenStreetMap contributors (ODbL).
 
-## Known limitations
-- Demo data only (see above). Real use needs site-verified zones.
-- Walking distance = 1.3 x straight-line distance (an assumption), not routed. OSRM's public demo server only serves driving, so there is no routed walking estimate.
-- Driving ETA has no live traffic; the claim-expiry formula (ETA x 1.25 + 5 min) is an untuned assumption.
-- A soft claim only lowers the *estimate* for the next driver; it holds nothing. Ledger is in memory (lost on restart) and ids are guessable.
-- No congestion factor, no near-tie rotation yet.
-- Frontend visuals, the map and the phone experience have not been verified in a real browser (no browser was available during development).
-- The Vite proxy/SPA fallback covers dev and `vite preview`; a production deploy needs its own static host with fallback and a reverse proxy for `/api`.
-- Full list: `MILESTONE1_REPORT.md`.
+Run frontend tests:
 
-## Documents
-ARCHITECTURE.md · FILE_GUIDE.md · API_DOCUMENTATION.md · TROUBLESHOOTING.md
+```bash
+cd client
+npm install
+npm test
+```
+
+Create a production frontend build:
+
+```bash
+npm run build
+```
+
+Automated tests cover core API functionality, recommendation behaviour, filtering, claims, routing and frontend components.
+
+Real-world parking accuracy, live occupancy, and field-verified legality are outside the scope of the current prototype.
+
+---
+
+## Future Scope
+
+GridLockr can be extended towards real-world deployment through:
+
+- **Verified parking inventories:** Collaborating with local authorities, traffic police, businesses and residents to identify legally permissible parking locations.
+- **Real-time occupancy:** Integrating parking sensors, camera-based detection where feasible, and crowdsourced driver updates.
+- **Improved availability estimation:** Replacing illustrative occupancy assumptions with actual parking data.
+- **Expanded coverage:** Extending the platform beyond the initial Nagpur pilot areas.
+- **Smarter demand distribution:** Incorporating historical usage patterns and congestion-aware recommendation strategies.
+
+---
+
+## Project Documentation
+
+Additional technical documentation:
+
+- `ARCHITECTURE.md` – System architecture and design.
+- `API_DOCUMENTATION.md` – Backend API reference.
+- `FILE_GUIDE.md` – Project structure and file descriptions.
+- `TROUBLESHOOTING.md` – Common issues and solutions.
+- `MILESTONE1_REPORT.md` – Development and implementation report.
+
+---
+
+**Built by Team Echelon**
+
+GitHub: [2501-bd/GridLockr](https://github.com/2501-bd/GridLockr)
