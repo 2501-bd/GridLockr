@@ -1,18 +1,26 @@
-// The only file that talks to the backend. Components call these functions, never fetch() directly.
-// URLs are relative (/api/...) - in dev, Vite's proxy forwards them to http://localhost:5000.
+
+// The only file that talks to the backend.
+const API_BASE = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
+
 async function request(path, options) {
   let res;
   try {
-    res = await fetch(path, options);
+    res = await fetch(`${API_BASE}${path}`, options);
   } catch {
-    throw new Error('Cannot reach the GridLockr server. Is the backend running on port 5000?');
+    throw new Error('Cannot reach the GridLockr server. Please try again.');
   }
+
   const body = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(body.error || `Server error (${res.status})`);
   return body;
 }
+
 const get = (path) => request(path);
-const post = (path, data) => request(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+const post = (path, data) => request(path, {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify(data)
+});
 
 export const fetchZones = () => request('/api/parking');
 export const fetchRecommendations = (q) => post('/api/parking/recommend', q);
