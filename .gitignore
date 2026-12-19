@@ -1,0 +1,6 @@
+node_modules/
+client/dist/
+.env
+*.log
+server/src/data/osm/*.raw.json
+server/src/data/osm/test-output.json

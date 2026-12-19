@@ -1,0 +1,12 @@
+{
+  "version": 0.6,
+  "generator": "FIXTURE - hand-written synthetic Overpass-format response for tests. NOT real OSM data.",
+  "osm3s": { "timestamp_osm_base": "2026-01-01T00:00:00Z", "copyright": "fixture" },
+  "elements": [
+    { "type": "node", "id": 1000001, "lat": 21.1460, "lon": 79.0890, "tags": { "amenity": "parking", "name": "Fixture Lot", "capacity": "20", "fee": "no", "parking": "surface" } },
+    { "type": "way", "id": 1000002, "center": { "lat": 21.1470, "lon": 79.0900 }, "tags": { "amenity": "parking", "capacity": "many", "access": "private" } },
+    { "type": "node", "id": 1000003, "lat": 21.1450, "lon": 79.0870, "tags": { "amenity": "parking_space", "capacity": "1" } },
+    { "type": "way", "id": 1000004, "tags": { "amenity": "parking", "name": "No geometry" } },
+    { "type": "node", "id": 1000005, "lat": 21.1440, "lon": 79.0860, "tags": { "amenity": "cafe", "name": "Not parking" } }
+  ]
+}

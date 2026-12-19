@@ -1,0 +1,12 @@
+{
+  "name": "gridlockr-server",
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "test": "node --test tests/api.test.js tests/ledger.test.js tests/osm.test.js tests/driver.test.js",
+    "osm:ingest": "node scripts/osmIngest.js"
+  },
+  "dependencies": { "cors": "^2.8.5", "express": "^4.19.2" }
+}

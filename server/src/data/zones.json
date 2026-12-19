@@ -1,0 +1,553 @@
+{
+  "meta": {
+    "datasetId": "nagpur-demo-seed",
+    "status": "DEMO_SEED",
+    "description": "Illustrative seed zones near Sitabuldi, Dharampeth and Sadar, Nagpur. Coordinates are approximate placeholders, NOT surveyed parking sites. Legality, capacity and occupancy are NOT verified. Replace with OSM-extracted and site-checked zones before any real use.",
+    "timezone": "Asia/Kolkata",
+    "pilotCenter": {
+      "lat": 21.1458,
+      "lng": 79.0882
+    },
+    "lastUpdated": "2026-12-18T00:00:00Z"
+  },
+  "zones": [
+    {
+      "id": "z-01",
+      "name": "Demo: Main-road kerb A",
+      "location": {
+        "lat": 21.1462,
+        "lng": 79.0885
+      },
+      "type": "designated_on_street",
+      "capacity": {
+        "value": 12,
+        "source": "simulated"
+      },
+      "occupancyProfile": "market",
+      "legality": {
+        "status": "verified_allowed",
+        "evidence": "DEMO ASSUMPTION - not site-verified"
+      },
+      "vehicleTypes": [
+        "car",
+        "two_wheeler"
+      ],
+      "provenance": {
+        "geometry": "simulated",
+        "capacity": "simulated",
+        "occupancy": "simulated",
+        "legality": "simulated"
+      },
+      "dataSource": "manual demo seed",
+      "lastUpdated": "2026-12-18T00:00:00Z"
+    },
+    {
+      "id": "z-02",
+      "name": "Demo: Side-lane A",
+      "location": {
+        "lat": 21.147,
+        "lng": 79.0898
+      },
+      "type": "side_lane",
+      "capacity": {
+        "value": 18,
+        "source": "simulated"
+      },
+      "occupancyProfile": "residential",
+      "legality": {
+        "status": "verified_allowed",
+        "evidence": "DEMO ASSUMPTION - not site-verified"
+      },
+      "vehicleTypes": [
+        "car",
+        "two_wheeler"
+      ],
+      "provenance": {
+        "geometry": "simulated",
+        "capacity": "simulated",
+        "occupancy": "simulated",
+        "legality": "simulated"
+      },
+      "dataSource": "manual demo seed",
+      "lastUpdated": "2026-12-18T00:00:00Z"
+    },
+    {
+      "id": "z-03",
+      "name": "Demo: Side-lane B",
+      "location": {
+        "lat": 21.1445,
+        "lng": 79.0905
+      },
+      "type": "side_lane",
+      "capacity": {
+        "value": 15,
+        "source": "simulated"
+      },
+      "occupancyProfile": "residential",
+      "legality": {
+        "status": "verified_allowed",
+        "evidence": "DEMO ASSUMPTION - not site-verified"
+      },
+      "vehicleTypes": [
+        "car",
+        "two_wheeler"
+      ],
+      "provenance": {
+        "geometry": "simulated",
+        "capacity": "simulated",
+        "occupancy": "simulated",
+        "legality": "simulated"
+      },
+      "dataSource": "manual demo seed",
+      "lastUpdated": "2026-12-18T00:00:00Z"
+    },
+    {
+      "id": "z-04",
+      "name": "Demo: Off-street lot",
+      "location": {
+        "lat": 21.143,
+        "lng": 79.087
+      },
+      "type": "off_street_lot",
+      "capacity": {
+        "value": 30,
+        "source": "simulated"
+      },
+      "occupancyProfile": "lot",
+      "legality": {
+        "status": "verified_allowed",
+        "evidence": "DEMO ASSUMPTION - not site-verified"
+      },
+      "vehicleTypes": [
+        "car",
+        "two_wheeler"
+      ],
+      "provenance": {
+        "geometry": "simulated",
+        "capacity": "simulated",
+        "occupancy": "simulated",
+        "legality": "simulated"
+      },
+      "dataSource": "manual demo seed",
+      "lastUpdated": "2026-12-18T00:00:00Z"
+    },
+    {
+      "id": "z-05",
+      "name": "Demo: Lane C (candidate)",
+      "location": {
+        "lat": 21.1475,
+        "lng": 79.086
+      },
+      "type": "side_lane",
+      "capacity": {
+        "value": null,
+        "source": "unknown"
+      },
+      "occupancyProfile": null,
+      "legality": {
+        "status": "unverified",
+        "evidence": "Not checked on site"
+      },
+      "vehicleTypes": [
+        "car",
+        "two_wheeler"
+      ],
+      "provenance": {
+        "geometry": "simulated",
+        "capacity": "unknown",
+        "occupancy": "unknown",
+        "legality": "unknown"
+      },
+      "dataSource": "manual demo seed",
+      "lastUpdated": "2026-12-18T00:00:00Z"
+    },
+    {
+      "id": "z-06",
+      "name": "Demo: No-parking frontage",
+      "location": {
+        "lat": 21.1455,
+        "lng": 79.089
+      },
+      "type": "designated_on_street",
+      "capacity": {
+        "value": 6,
+        "source": "simulated"
+      },
+      "occupancyProfile": "market",
+      "legality": {
+        "status": "verified_prohibited",
+        "evidence": "DEMO ASSUMPTION - modelled as no-parking"
+      },
+      "vehicleTypes": [
+        "car",
+        "two_wheeler"
+      ],
+      "provenance": {
+        "geometry": "simulated",
+        "capacity": "simulated",
+        "occupancy": "simulated",
+        "legality": "simulated"
+      },
+      "dataSource": "manual demo seed",
+      "lastUpdated": "2026-12-18T00:00:00Z"
+    },
+    {
+      "id": "z-07",
+      "name": "Demo: Two-wheeler bay",
+      "location": {
+        "lat": 21.145,
+        "lng": 79.0875
+      },
+      "type": "designated_on_street",
+      "capacity": {
+        "value": 40,
+        "source": "simulated"
+      },
+      "occupancyProfile": "market",
+      "legality": {
+        "status": "verified_allowed",
+        "evidence": "DEMO ASSUMPTION - not site-verified"
+      },
+      "vehicleTypes": [
+        "two_wheeler"
+      ],
+      "provenance": {
+        "geometry": "simulated",
+        "capacity": "simulated",
+        "occupancy": "simulated",
+        "legality": "simulated"
+      },
+      "dataSource": "manual demo seed",
+      "lastUpdated": "2026-12-18T00:00:00Z"
+    },
+    {
+      "id": "z-08",
+      "name": "Demo: Lot, capacity unknown",
+      "location": {
+        "lat": 21.1485,
+        "lng": 79.0905
+      },
+      "type": "off_street_lot",
+      "capacity": {
+        "value": null,
+        "source": "unknown"
+      },
+      "occupancyProfile": null,
+      "legality": {
+        "status": "verified_allowed",
+        "evidence": "DEMO ASSUMPTION - not site-verified"
+      },
+      "vehicleTypes": [
+        "car",
+        "two_wheeler"
+      ],
+      "provenance": {
+        "geometry": "simulated",
+        "capacity": "unknown",
+        "occupancy": "unknown",
+        "legality": "simulated"
+      },
+      "dataSource": "manual demo seed",
+      "lastUpdated": "2026-12-18T00:00:00Z"
+    },
+    {
+      "id": "z-09",
+      "name": "Demo: Dharampeth main-road kerb",
+      "location": {
+        "lat": 21.1334,
+        "lng": 79.0674
+      },
+      "type": "designated_on_street",
+      "capacity": {
+        "value": 14,
+        "source": "simulated"
+      },
+      "occupancyProfile": "market",
+      "legality": {
+        "status": "verified_allowed",
+        "evidence": "DEMO ASSUMPTION - not site-verified"
+      },
+      "vehicleTypes": [
+        "car",
+        "two_wheeler"
+      ],
+      "provenance": {
+        "geometry": "simulated",
+        "capacity": "simulated",
+        "occupancy": "simulated",
+        "legality": "simulated"
+      },
+      "dataSource": "manual demo seed",
+      "lastUpdated": "2026-12-18T00:00:00Z"
+    },
+    {
+      "id": "z-10",
+      "name": "Demo: Dharampeth side-lane",
+      "location": {
+        "lat": 21.1322,
+        "lng": 79.0661
+      },
+      "type": "side_lane",
+      "capacity": {
+        "value": 16,
+        "source": "simulated"
+      },
+      "occupancyProfile": "residential",
+      "legality": {
+        "status": "verified_allowed",
+        "evidence": "DEMO ASSUMPTION - not site-verified"
+      },
+      "vehicleTypes": [
+        "car",
+        "two_wheeler"
+      ],
+      "provenance": {
+        "geometry": "simulated",
+        "capacity": "simulated",
+        "occupancy": "simulated",
+        "legality": "simulated"
+      },
+      "dataSource": "manual demo seed",
+      "lastUpdated": "2026-12-18T00:00:00Z"
+    },
+    {
+      "id": "z-11",
+      "name": "Demo: Dharampeth off-street lot",
+      "location": {
+        "lat": 21.1341,
+        "lng": 79.0655
+      },
+      "type": "off_street_lot",
+      "capacity": {
+        "value": 28,
+        "source": "simulated"
+      },
+      "occupancyProfile": "lot",
+      "legality": {
+        "status": "verified_allowed",
+        "evidence": "DEMO ASSUMPTION - not site-verified"
+      },
+      "vehicleTypes": [
+        "car",
+        "two_wheeler"
+      ],
+      "provenance": {
+        "geometry": "simulated",
+        "capacity": "simulated",
+        "occupancy": "simulated",
+        "legality": "simulated"
+      },
+      "dataSource": "manual demo seed",
+      "lastUpdated": "2026-12-18T00:00:00Z"
+    },
+    {
+      "id": "z-12",
+      "name": "Demo: Dharampeth lane (candidate)",
+      "location": {
+        "lat": 21.1318,
+        "lng": 79.0683
+      },
+      "type": "side_lane",
+      "capacity": {
+        "value": null,
+        "source": "unknown"
+      },
+      "occupancyProfile": null,
+      "legality": {
+        "status": "unverified",
+        "evidence": "Not checked on site"
+      },
+      "vehicleTypes": [
+        "car",
+        "two_wheeler"
+      ],
+      "provenance": {
+        "geometry": "simulated",
+        "capacity": "unknown",
+        "occupancy": "unknown",
+        "legality": "unknown"
+      },
+      "dataSource": "manual demo seed",
+      "lastUpdated": "2026-12-18T00:00:00Z"
+    },
+    {
+      "id": "z-13",
+      "name": "Demo: Dharampeth no-parking frontage",
+      "location": {
+        "lat": 21.1331,
+        "lng": 79.0672
+      },
+      "type": "designated_on_street",
+      "capacity": {
+        "value": 6,
+        "source": "simulated"
+      },
+      "occupancyProfile": "market",
+      "legality": {
+        "status": "verified_prohibited",
+        "evidence": "DEMO ASSUMPTION - not site-verified"
+      },
+      "vehicleTypes": [
+        "car",
+        "two_wheeler"
+      ],
+      "provenance": {
+        "geometry": "simulated",
+        "capacity": "simulated",
+        "occupancy": "simulated",
+        "legality": "simulated"
+      },
+      "dataSource": "manual demo seed",
+      "lastUpdated": "2026-12-18T00:00:00Z"
+    },
+    {
+      "id": "z-14",
+      "name": "Demo: Sadar main-road kerb",
+      "location": {
+        "lat": 21.1629,
+        "lng": 79.0839
+      },
+      "type": "designated_on_street",
+      "capacity": {
+        "value": 10,
+        "source": "simulated"
+      },
+      "occupancyProfile": "market",
+      "legality": {
+        "status": "verified_allowed",
+        "evidence": "DEMO ASSUMPTION - not site-verified"
+      },
+      "vehicleTypes": [
+        "car",
+        "two_wheeler"
+      ],
+      "provenance": {
+        "geometry": "simulated",
+        "capacity": "simulated",
+        "occupancy": "simulated",
+        "legality": "simulated"
+      },
+      "dataSource": "manual demo seed",
+      "lastUpdated": "2026-12-18T00:00:00Z"
+    },
+    {
+      "id": "z-15",
+      "name": "Demo: Sadar side-lane",
+      "location": {
+        "lat": 21.1617,
+        "lng": 79.0825
+      },
+      "type": "side_lane",
+      "capacity": {
+        "value": 14,
+        "source": "simulated"
+      },
+      "occupancyProfile": "residential",
+      "legality": {
+        "status": "verified_allowed",
+        "evidence": "DEMO ASSUMPTION - not site-verified"
+      },
+      "vehicleTypes": [
+        "car",
+        "two_wheeler"
+      ],
+      "provenance": {
+        "geometry": "simulated",
+        "capacity": "simulated",
+        "occupancy": "simulated",
+        "legality": "simulated"
+      },
+      "dataSource": "manual demo seed",
+      "lastUpdated": "2026-12-18T00:00:00Z"
+    },
+    {
+      "id": "z-16",
+      "name": "Demo: Sadar off-street lot",
+      "location": {
+        "lat": 21.1636,
+        "lng": 79.0821
+      },
+      "type": "off_street_lot",
+      "capacity": {
+        "value": 35,
+        "source": "simulated"
+      },
+      "occupancyProfile": "lot",
+      "legality": {
+        "status": "verified_allowed",
+        "evidence": "DEMO ASSUMPTION - not site-verified"
+      },
+      "vehicleTypes": [
+        "car",
+        "two_wheeler"
+      ],
+      "provenance": {
+        "geometry": "simulated",
+        "capacity": "simulated",
+        "occupancy": "simulated",
+        "legality": "simulated"
+      },
+      "dataSource": "manual demo seed",
+      "lastUpdated": "2026-12-18T00:00:00Z"
+    },
+    {
+      "id": "z-17",
+      "name": "Demo: Sadar two-wheeler bay",
+      "location": {
+        "lat": 21.1622,
+        "lng": 79.0842
+      },
+      "type": "designated_on_street",
+      "capacity": {
+        "value": 30,
+        "source": "simulated"
+      },
+      "occupancyProfile": "market",
+      "legality": {
+        "status": "verified_allowed",
+        "evidence": "DEMO ASSUMPTION - not site-verified"
+      },
+      "vehicleTypes": [
+        "two_wheeler"
+      ],
+      "provenance": {
+        "geometry": "simulated",
+        "capacity": "simulated",
+        "occupancy": "simulated",
+        "legality": "simulated"
+      },
+      "dataSource": "manual demo seed",
+      "lastUpdated": "2026-12-18T00:00:00Z"
+    },
+    {
+      "id": "z-18",
+      "name": "Demo: Sadar lane (candidate)",
+      "location": {
+        "lat": 21.1611,
+        "lng": 79.0848
+      },
+      "type": "side_lane",
+      "capacity": {
+        "value": null,
+        "source": "unknown"
+      },
+      "occupancyProfile": null,
+      "legality": {
+        "status": "unverified",
+        "evidence": "Not checked on site"
+      },
+      "vehicleTypes": [
+        "car",
+        "two_wheeler"
+      ],
+      "provenance": {
+        "geometry": "simulated",
+        "capacity": "unknown",
+        "occupancy": "unknown",
+        "legality": "unknown"
+      },
+      "dataSource": "manual demo seed",
+      "lastUpdated": "2026-12-18T00:00:00Z"
+    }
+  ]
+}
