@@ -214,18 +214,6 @@ GridLockr can be extended towards real-world deployment through:
 
 ---
 
-## Project Documentation
-
-Additional technical documentation:
-
-- `ARCHITECTURE.md` – System architecture and design.
-- `API_DOCUMENTATION.md` – Backend API reference.
-- `FILE_GUIDE.md` – Project structure and file descriptions.
-- `TROUBLESHOOTING.md` – Common issues and solutions.
-- `MILESTONE1_REPORT.md` – Development and implementation report.
-
----
-
 **Built by Team Echelon**
 
 GitHub: [2501-bd/GridLockr](https://github.com/2501-bd/GridLockr)
